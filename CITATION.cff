@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Graph Centrality and Viral Financial Narratives on Social Media: A Review and Leakage-Free Empirical Evaluation"
+authors:
+  - family-names: Tiwari
+    given-names: Jaishree
+  - family-names: Karwayun
+    given-names: Ragini
+  - family-names: Tripathi
+    given-names: R. C.
+date-released: 2026-12-16
+license: MIT

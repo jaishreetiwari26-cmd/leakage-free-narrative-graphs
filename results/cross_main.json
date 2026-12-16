@@ -1,0 +1,48 @@
+{
+ "static_pr_vs_viraldays": [
+  0.724,
+  2.9e-09,
+  [
+   0.536,
+   0.841
+  ]
+ ],
+ "mentions_vs_viraldays": [
+  0.849,
+  6.8e-15,
+  [
+   0.725,
+   0.922
+  ]
+ ],
+ "static_pr_vs_viraldays_noGMEAMC": [
+  0.699,
+  3.4e-08,
+  [
+   0.484,
+   0.833
+  ]
+ ],
+ "early_pr_vs_late_viraldays": [
+  0.449,
+  0.0011,
+  [
+   0.193,
+   0.656
+  ]
+ ],
+ "early_mentions_vs_late_viraldays": [
+  0.633,
+  7.9e-07,
+  [
+   0.423,
+   0.787
+  ]
+ ],
+ "partial_early_pr_late_given_mentions": [
+  -0.178,
+  0.22
+ ],
+ "n": 50,
+ "thr_V": 0.578
+}
