@@ -30,6 +30,7 @@ Code and data for *"Graph Centrality and Viral Financial Narratives on Social Me
    - `run_mr3.py`: day fixed effects, two-way clustering, residual diagnostics
    - `run_regime.py`: March–April vs May–August
    - `run_refit.py`: check that refits on all training days after choosing the threshold (threshold-free metrics)
+   - `roll_multiplicity.py`: Benjamini–Yekutieli and non-overlapping-window counts for Fig. 1
    - `try_mlp.py`: second neural configuration (16 units, α = 0.1)
 5. The main pipeline runs with one command: `bash code/run_all.sh`.
 
@@ -56,3 +57,7 @@ No observation after day t enters the features, ticker set, graph or decision th
 ## License
 
 Code: MIT (see `LICENSE`). Dictionary, labels and results: CC BY 4.0.
+
+## Annotation protocol and second annotator
+
+Precision samples are random symbol-matched mentions; recall samples are random posts (the two recall samples share no post). For recall, the annotator reads the same text the extractor sees and lists every analysis ticker named by cashtag, symbol, lower-case symbol or company name, once per post, excluding product names (e.g. "Apple Pay"). Recall is computed over these post–ticker pairs. All current labels come from one annotator. `validation/second_annotator_sheet_heldout.csv` contains the 150 held-out posts with an empty `second_annotator_tickers` column (space-separated symbols) for an independent second annotation.
