@@ -29,9 +29,13 @@ Code and data for *"Graph Centrality and Viral Financial Narratives on Social Me
    - `run_mr1.py`: rule-free extraction
    - `run_mr3.py`: day fixed effects, two-way clustering, residual diagnostics
    - `run_regime.py`: March–April vs May–August
+   - `run_refit.py`: check that refits on all training days after choosing the threshold (threshold-free metrics)
+   - `try_mlp.py`: second neural configuration (16 units, α = 0.1)
 5. The main pipeline runs with one command: `bash code/run_all.sh`.
 
 No observation after day t enters the features, ticker set, graph or decision threshold for a day-t prediction (see Table IV and Algorithm 1 in the paper).
+
+**Fold protocol (`core.evaluate`).** For each test month, a one-day embargo drops the last day before the test month and before the validation block, because the label of day t uses day t+1. The model is fitted on the first 80% of training days, the F1-maximising threshold is chosen on the last 20% with that same model, and the same model and threshold score the test month. Set `EMBARGO=0` or `REFIT=1` (environment variables) to reproduce the earlier protocol.
 
 ## 3. Environment
 

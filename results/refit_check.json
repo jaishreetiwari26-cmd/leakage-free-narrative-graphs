@@ -1,0 +1,50 @@
+{
+ "graph_vs_act": {
+  "F1": [
+   -0.005,
+   -0.028,
+   0.018
+  ],
+  "PRAUC": [
+   -0.008,
+   -0.028,
+   0.011
+  ],
+  "ROC": [
+   -0.024,
+   -0.074,
+   0.026
+  ]
+ },
+ "leaky_vs_past": {
+  "F1": [
+   -0.002,
+   -0.022,
+   0.02
+  ],
+  "PRAUC": [
+   0.028,
+   0.004,
+   0.058
+  ],
+  "ROC": [
+   0.068,
+   0.028,
+   0.106
+  ]
+ },
+ "levels": {
+  "PRAUC": {
+   "All activity": 0.093,
+   "Activity + graph (past-only)": 0.085,
+   "Leaky": 0.113,
+   "Persistence rule": 0.065
+  },
+  "ROC": {
+   "All activity": 0.766,
+   "Activity + graph (past-only)": 0.742,
+   "Leaky": 0.81,
+   "Persistence rule": 0.606
+  }
+ }
+}

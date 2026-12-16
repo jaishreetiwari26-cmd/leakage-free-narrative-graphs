@@ -12,9 +12,10 @@ months = pd.period_range('2021-03', '2021-08', freq='M')
 for i, m in enumerate(months):
     yy = 5.9 - i * 0.82; ms, me = m.start_time, min(m.end_time.normalize() + pd.Timedelta(days=1), end)
     tr_days = pd.date_range(start, ms - pd.Timedelta(days=1)); cut = tr_days[int(0.8 * len(tr_days))]
-    ax.barh(yy, cut - start, left=start, height=0.55, color=C_TR, edgecolor='white', lw=0.6)
-    ax.barh(yy, ms - cut, left=cut, height=0.55, color=C_VAL, edgecolor='white', lw=0.6)
-    ax.barh(yy, me - ms, left=ms, height=0.55, color=C_TE, edgecolor='white', lw=0.6)
+    g = pd.Timedelta(days=1)  # one-day embargo before validation and before test
+    ax.barh(yy, cut - g - start, left=start, height=0.55, color=C_TR, edgecolor='none')
+    ax.barh(yy, ms - g - cut, left=cut, height=0.55, color=C_VAL, edgecolor='none')
+    ax.barh(yy, me - ms, left=ms, height=0.55, color=C_TE, edgecolor='none')
     ax.text(start - pd.Timedelta(days=2), yy, f'Fold {i + 1}', ha='right', va='center', fontsize=6.6, color='#222222')
 t = D('2021-03-15'); yb = 0.95
 ax.barh(yb, pd.Timedelta(days=14), left=t - pd.Timedelta(days=13), height=0.42, color='white', edgecolor='#222222', lw=0.7, hatch='////')
@@ -24,7 +25,7 @@ ax.set_ylim(0.4, 7.7); ax.set_yticks([]); ax.set_xlim(start - pd.Timedelta(days=
 ax.xaxis.set_major_locator(md.MonthLocator()); ax.xaxis.set_major_formatter(md.DateFormatter('%b'))
 for s in ('top', 'right', 'left'): ax.spines[s].set_visible(False)
 ax.spines['bottom'].set_color('#9c9c9c'); ax.tick_params(axis='x', length=2.5, colors='#5a5a5a', labelcolor='#222222')
-h = [Patch(color=C_TR, label='Fit'), Patch(color=C_VAL, label='Threshold (last 20%)'), Patch(color=C_TE, label='Test (used once)')]
-fig.legend(handles=h, loc='upper center', ncol=3, frameon=False, fontsize=6.8, handlelength=1.2, columnspacing=1.0, bbox_to_anchor=(0.56, 1.0))
+h = [Patch(color=C_TR, label='Fit (first 80%)'), Patch(color=C_VAL, label='Threshold (last 20%)'), Patch(color=C_TE, label='Test (used once)')]
+fig.legend(handles=h, loc='upper center', ncol=3, frameon=False, fontsize=6.8, handlelength=1.2, columnspacing=0.8, bbox_to_anchor=(0.56, 1.0))
 fig.subplots_adjust(left=0.13, right=0.99, bottom=0.11, top=0.9)
 fig.savefig('/home/claude/work/fig_split.png')

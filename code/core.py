@@ -135,6 +135,10 @@ GR = ['lpr', 'lstr', 'lbtw', 'leig', 'ldpr']
 ST = ['ls_pr', 'ls_str', 'ls_btw', 'ls_eig']
 SGC = ['n1_logM', 'n1_G', 'n1_logM7', 'n2_logM', 'n2_G', 'n2_logM7']
 
+import os
+EMBARGO = int(os.environ.get('EMBARGO', '1'))
+REFIT = os.environ.get('REFIT', '0') == '1'
+
 def evaluate(pn, y, sets, B=1000, hgb_sets=None, seed=0, mlp_sets=None, block=1):
     d = pn.copy(); d['y'] = y; d = d[d.y.notna()].copy()
     d['y_now'] = d.groupby('entity').y.shift(1).fillna(0)
@@ -144,17 +148,19 @@ def evaluate(pn, y, sets, B=1000, hgb_sets=None, seed=0, mlp_sets=None, block=1)
     LR = lambda: make_pipeline(StandardScaler(), LogisticRegression(class_weight='balanced', max_iter=3000))
     HG = lambda: HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_depth=3, class_weight='balanced', random_state=0)
     for m in months:
-        tr = d[d.date < m.start_time].copy(); te = d[(d.date >= m.start_time) & (d.date <= m.end_time)].copy()
+        # one-day embargo: the label of day t uses M_{t+1}, so the last training day is start-2 and every training label is observed before the test month
+        tr = d[d.date < m.start_time - pd.Timedelta(days=EMBARGO)].copy(); te = d[(d.date >= m.start_time) & (d.date <= m.end_time)].copy()
         mxI, mxC = tr.I.max() + 1e-6, tr.C.max() + 1e-6
         for x in (tr, te): x['E'] = 0.5 * x.I / mxI + 0.5 * x.C / mxC
         u = np.sort(tr.date.unique()); cut = u[int(0.8 * len(u))]
-        a, v = tr[tr.date < cut], tr[tr.date >= cut]
+        a, v = tr[tr.date < cut - pd.Timedelta(days=EMBARGO)], tr[tr.date >= cut]
         def run(name, cols, mk):
             t0 = time.perf_counter()
-            pv = mk().fit(a[cols], a.y).predict_proba(v[cols])[:, 1]
+            mdl = mk().fit(a[cols], a.y); pv = mdl.predict_proba(v[cols])[:, 1]
             ths = np.unique(np.quantile(pv, np.linspace(0.5, 0.999, 120)))
             th = ths[int(np.argmax([f1_score(v.y, pv >= h, zero_division=0) for h in ths]))]
-            p = mk().fit(tr[cols], tr.y).predict_proba(te[cols])[:, 1]
+            # REFIT=False: the model that set the threshold is the model that is tested (no threshold/refit mismatch)
+            p = (mk().fit(tr[cols], tr.y) if REFIT else mdl).predict_proba(te[cols])[:, 1]
             fit.setdefault(name, []).append(time.perf_counter() - t0)
             preds[name].append(pd.DataFrame({'date': te.date.values, 'y': te.y.values, 'p': p, 'yhat': (p >= th).astype(int)}))
         for k, cols in sets.items(): run(k, cols, LR)
