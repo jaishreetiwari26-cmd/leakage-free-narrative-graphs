@@ -32,4 +32,4 @@ k = [Line2D([0], [0], ls='none', marker='o', ms=4.5, color='#555555', mec='white
 ax.legend(k, ['q < 0.05', 'not significant'], loc='upper right', ncol=2, frameon=False, fontsize=8,
           handletextpad=0.2, columnspacing=0.8, borderaxespad=0.1, labelcolor='#222222')
 fig.subplots_adjust(left=0.175, right=0.985, bottom=0.175, top=0.885)
-fig.savefig('figures/fig1_rolling_window.png')
+fig.savefig('figures/fig2_rolling_window.png')

@@ -28,4 +28,4 @@ ax.spines['bottom'].set_color('#9c9c9c'); ax.tick_params(axis='x', length=2.5, c
 h = [Patch(color=C_TR, label='Fit (80%)'), Patch(color=C_VAL, label='Threshold (20%)'), Patch(color=C_TE, label='Test (once)')]
 fig.legend(handles=h, loc='upper center', ncol=3, frameon=False, fontsize=8, handlelength=1.2, columnspacing=1.0, bbox_to_anchor=(0.56, 1.0))
 fig.subplots_adjust(left=0.145, right=0.99, bottom=0.115, top=0.89)
-fig.savefig('figures/fig2_data_split.png')
+fig.savefig('figures/fig1_data_split.png')
